@@ -1,0 +1,8 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/MasonLab.AdMob.Verification/MasonLab.AdMob.Verification.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/MasonLab.AdMob.Verification.Tests/MasonLab.AdMob.Verification.Tests.csproj" />
+  </Folder>
+</Solution>

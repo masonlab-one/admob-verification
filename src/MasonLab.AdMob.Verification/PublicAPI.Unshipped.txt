@@ -1,0 +1,70 @@
+#nullable enable
+const MasonLab.AdMob.Verification.AdMobVerifier.MaxQueryLength = 4096 -> int
+const Microsoft.Extensions.DependencyInjection.AdMobVerificationServiceCollectionExtensions.HttpClientName = "MasonLab.AdMob.Verification" -> string!
+MasonLab.AdMob.Verification.AdMobCallback
+MasonLab.AdMob.Verification.AdMobCallback.<Clone>$() -> MasonLab.AdMob.Verification.AdMobCallback!
+MasonLab.AdMob.Verification.AdMobCallback.AdMobCallback(string! AdNetwork, string! AdUnit, string! RewardItem, int RewardAmount, System.DateTimeOffset Timestamp, string! TransactionId, string? UserId, string? CustomData, long KeyId) -> void
+MasonLab.AdMob.Verification.AdMobCallback.AdNetwork.get -> string!
+MasonLab.AdMob.Verification.AdMobCallback.AdNetwork.init -> void
+MasonLab.AdMob.Verification.AdMobCallback.AdUnit.get -> string!
+MasonLab.AdMob.Verification.AdMobCallback.AdUnit.init -> void
+MasonLab.AdMob.Verification.AdMobCallback.CustomData.get -> string?
+MasonLab.AdMob.Verification.AdMobCallback.CustomData.init -> void
+MasonLab.AdMob.Verification.AdMobCallback.Deconstruct(out string! AdNetwork, out string! AdUnit, out string! RewardItem, out int RewardAmount, out System.DateTimeOffset Timestamp, out string! TransactionId, out string? UserId, out string? CustomData, out long KeyId) -> void
+MasonLab.AdMob.Verification.AdMobCallback.Equals(MasonLab.AdMob.Verification.AdMobCallback? other) -> bool
+MasonLab.AdMob.Verification.AdMobCallback.KeyId.get -> long
+MasonLab.AdMob.Verification.AdMobCallback.KeyId.init -> void
+MasonLab.AdMob.Verification.AdMobCallback.RewardAmount.get -> int
+MasonLab.AdMob.Verification.AdMobCallback.RewardAmount.init -> void
+MasonLab.AdMob.Verification.AdMobCallback.RewardItem.get -> string!
+MasonLab.AdMob.Verification.AdMobCallback.RewardItem.init -> void
+MasonLab.AdMob.Verification.AdMobCallback.Timestamp.get -> System.DateTimeOffset
+MasonLab.AdMob.Verification.AdMobCallback.Timestamp.init -> void
+MasonLab.AdMob.Verification.AdMobCallback.TransactionId.get -> string!
+MasonLab.AdMob.Verification.AdMobCallback.TransactionId.init -> void
+MasonLab.AdMob.Verification.AdMobCallback.UserId.get -> string?
+MasonLab.AdMob.Verification.AdMobCallback.UserId.init -> void
+MasonLab.AdMob.Verification.AdMobVerdict
+MasonLab.AdMob.Verification.AdMobVerdict.Invalid = 2 -> MasonLab.AdMob.Verification.AdMobVerdict
+MasonLab.AdMob.Verification.AdMobVerdict.KeysUnavailable = 3 -> MasonLab.AdMob.Verification.AdMobVerdict
+MasonLab.AdMob.Verification.AdMobVerdict.NotSigned = 1 -> MasonLab.AdMob.Verification.AdMobVerdict
+MasonLab.AdMob.Verification.AdMobVerdict.Verified = 0 -> MasonLab.AdMob.Verification.AdMobVerdict
+MasonLab.AdMob.Verification.AdMobVerification
+MasonLab.AdMob.Verification.AdMobVerification.<Clone>$() -> MasonLab.AdMob.Verification.AdMobVerification!
+MasonLab.AdMob.Verification.AdMobVerification.AdMobVerification(MasonLab.AdMob.Verification.AdMobVerdict Verdict, MasonLab.AdMob.Verification.AdMobCallback? Callback) -> void
+MasonLab.AdMob.Verification.AdMobVerification.Callback.get -> MasonLab.AdMob.Verification.AdMobCallback?
+MasonLab.AdMob.Verification.AdMobVerification.Callback.init -> void
+MasonLab.AdMob.Verification.AdMobVerification.Deconstruct(out MasonLab.AdMob.Verification.AdMobVerdict Verdict, out MasonLab.AdMob.Verification.AdMobCallback? Callback) -> void
+MasonLab.AdMob.Verification.AdMobVerification.Equals(MasonLab.AdMob.Verification.AdMobVerification? other) -> bool
+MasonLab.AdMob.Verification.AdMobVerification.IsVerified.get -> bool
+MasonLab.AdMob.Verification.AdMobVerification.Verdict.get -> MasonLab.AdMob.Verification.AdMobVerdict
+MasonLab.AdMob.Verification.AdMobVerification.Verdict.init -> void
+MasonLab.AdMob.Verification.AdMobVerificationOptions
+MasonLab.AdMob.Verification.AdMobVerificationOptions.AdMobVerificationOptions() -> void
+MasonLab.AdMob.Verification.AdMobVerificationOptions.KeyCacheDuration.get -> System.TimeSpan
+MasonLab.AdMob.Verification.AdMobVerificationOptions.KeyCacheDuration.set -> void
+MasonLab.AdMob.Verification.AdMobVerificationOptions.KeysUrl.get -> System.Uri!
+MasonLab.AdMob.Verification.AdMobVerificationOptions.KeysUrl.set -> void
+MasonLab.AdMob.Verification.AdMobVerificationOptions.MinRefreshInterval.get -> System.TimeSpan
+MasonLab.AdMob.Verification.AdMobVerificationOptions.MinRefreshInterval.set -> void
+MasonLab.AdMob.Verification.AdMobVerifier
+MasonLab.AdMob.Verification.AdMobVerifier.AdMobVerifier(MasonLab.AdMob.Verification.IAdMobKeySource! keys) -> void
+MasonLab.AdMob.Verification.AdMobVerifier.VerifyAsync(string? query, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task<MasonLab.AdMob.Verification.AdMobVerification!>!
+MasonLab.AdMob.Verification.HttpAdMobKeySource
+MasonLab.AdMob.Verification.HttpAdMobKeySource.Dispose() -> void
+MasonLab.AdMob.Verification.HttpAdMobKeySource.GetKeysAsync(bool refresh, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task<System.Collections.Generic.IReadOnlyDictionary<long, byte[]!>?>!
+MasonLab.AdMob.Verification.HttpAdMobKeySource.HttpAdMobKeySource(System.Net.Http.HttpClient! http, Microsoft.Extensions.Options.IOptions<MasonLab.AdMob.Verification.AdMobVerificationOptions!>! options, System.TimeProvider! timeProvider) -> void
+MasonLab.AdMob.Verification.IAdMobKeySource
+MasonLab.AdMob.Verification.IAdMobKeySource.GetKeysAsync(bool refresh, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task<System.Collections.Generic.IReadOnlyDictionary<long, byte[]!>?>!
+Microsoft.Extensions.DependencyInjection.AdMobVerificationServiceCollectionExtensions
+override MasonLab.AdMob.Verification.AdMobCallback.Equals(object? obj) -> bool
+override MasonLab.AdMob.Verification.AdMobCallback.GetHashCode() -> int
+override MasonLab.AdMob.Verification.AdMobCallback.ToString() -> string!
+override MasonLab.AdMob.Verification.AdMobVerification.Equals(object? obj) -> bool
+override MasonLab.AdMob.Verification.AdMobVerification.GetHashCode() -> int
+override MasonLab.AdMob.Verification.AdMobVerification.ToString() -> string!
+static MasonLab.AdMob.Verification.AdMobCallback.operator !=(MasonLab.AdMob.Verification.AdMobCallback? left, MasonLab.AdMob.Verification.AdMobCallback? right) -> bool
+static MasonLab.AdMob.Verification.AdMobCallback.operator ==(MasonLab.AdMob.Verification.AdMobCallback? left, MasonLab.AdMob.Verification.AdMobCallback? right) -> bool
+static MasonLab.AdMob.Verification.AdMobVerification.operator !=(MasonLab.AdMob.Verification.AdMobVerification? left, MasonLab.AdMob.Verification.AdMobVerification? right) -> bool
+static MasonLab.AdMob.Verification.AdMobVerification.operator ==(MasonLab.AdMob.Verification.AdMobVerification? left, MasonLab.AdMob.Verification.AdMobVerification? right) -> bool
+static Microsoft.Extensions.DependencyInjection.AdMobVerificationServiceCollectionExtensions.AddAdMobVerification(this Microsoft.Extensions.DependencyInjection.IServiceCollection! services, System.Action<MasonLab.AdMob.Verification.AdMobVerificationOptions!>? configure = null) -> Microsoft.Extensions.DependencyInjection.IServiceCollection!
