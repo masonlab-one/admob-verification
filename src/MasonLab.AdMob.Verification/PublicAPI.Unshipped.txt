@@ -68,3 +68,8 @@ static MasonLab.AdMob.Verification.AdMobCallback.operator ==(MasonLab.AdMob.Veri
 static MasonLab.AdMob.Verification.AdMobVerification.operator !=(MasonLab.AdMob.Verification.AdMobVerification? left, MasonLab.AdMob.Verification.AdMobVerification? right) -> bool
 static MasonLab.AdMob.Verification.AdMobVerification.operator ==(MasonLab.AdMob.Verification.AdMobVerification? left, MasonLab.AdMob.Verification.AdMobVerification? right) -> bool
 static Microsoft.Extensions.DependencyInjection.AdMobVerificationServiceCollectionExtensions.AddAdMobVerification(this Microsoft.Extensions.DependencyInjection.IServiceCollection! services, System.Action<MasonLab.AdMob.Verification.AdMobVerificationOptions!>? configure = null) -> Microsoft.Extensions.DependencyInjection.IServiceCollection!
+MasonLab.AdMob.Verification.AdMobKeyFetcher
+MasonLab.AdMob.Verification.AdMobKeyFetcher.AdMobKeyFetcher(System.Net.Http.HttpClient! http, Microsoft.Extensions.Options.IOptions<MasonLab.AdMob.Verification.AdMobVerificationOptions!>! options) -> void
+MasonLab.AdMob.Verification.AdMobKeyFetcher.AdMobKeyFetcher(System.Net.Http.IHttpClientFactory! clients, Microsoft.Extensions.Options.IOptions<MasonLab.AdMob.Verification.AdMobVerificationOptions!>! options) -> void
+MasonLab.AdMob.Verification.AdMobKeyFetcher.FetchAsync(System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task<System.Collections.Generic.IReadOnlyDictionary<long, byte[]!>?>!
+MasonLab.AdMob.Verification.HttpAdMobKeySource.HttpAdMobKeySource(MasonLab.AdMob.Verification.AdMobKeyFetcher! fetcher, Microsoft.Extensions.Options.IOptions<MasonLab.AdMob.Verification.AdMobVerificationOptions!>! options, System.TimeProvider! timeProvider) -> void

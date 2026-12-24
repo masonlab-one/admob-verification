@@ -8,7 +8,8 @@ _Step 5 of 6 in the [reading order](README.md#reading-order)._
 options at startup, adds the named `HttpClient` `HttpClientName` (10-second timeout), and adds these unless already
 registered:
 
-- `IAdMobKeySource`: one shared `HttpAdMobKeySource`.
+- `AdMobKeyFetcher`: one shared fetcher that asks `IHttpClientFactory` for the named client on each fetch.
+- `IAdMobKeySource`: one shared `HttpAdMobKeySource` that caches what the fetcher returns.
 - `TimeProvider`: `TimeProvider.System`.
 
 ## `AdMobVerificationOptions`
@@ -53,6 +54,12 @@ registered:
 `GetKeysAsync(refresh)` returns DER SubjectPublicKeyInfo bytes by key id, or null when none are usable.
 `HttpAdMobKeySource` caches, throttles refreshes and keeps keys under a day old through a failed fetch. It is
 thread-safe and disposable.
+
+## `AdMobKeyFetcher`
+
+`FetchAsync()` downloads and reads Google's key file each time it is called, with no cache. It returns null when the
+request fails, times out, is refused by a resilience handler, or returns content it can't read. Only the caller's own
+cancellation throws. Construct it with `IHttpClientFactory` (a new named client per fetch) or with an `HttpClient` you own.
 
 ---
 

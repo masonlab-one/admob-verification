@@ -24,7 +24,8 @@ builder.Services.AddAdMobVerification(options =>
 ```
 
 The keys are fetched with the named `HttpClient` `AdMobVerificationServiceCollectionExtensions.HttpClientName`, with a
-10-second timeout. Configure it to add a proxy or a resilience handler:
+10-second timeout, created fresh for each fetch so it follows DNS changes. A request that a resilience handler refuses
+or times out counts as a failed fetch, like an outage. Configure the client to add a proxy or a resilience handler:
 
 ```csharp
 builder.Services.AddHttpClient(AdMobVerificationServiceCollectionExtensions.HttpClientName)
@@ -33,8 +34,37 @@ builder.Services.AddHttpClient(AdMobVerificationServiceCollectionExtensions.Http
 
 ## Your own key source
 
-Register an `IAdMobKeySource` before `AddAdMobVerification` to replace the HTTP source, for example to share keys
-between servers through a distributed cache, or in tests:
+Register an `IAdMobKeySource` before `AddAdMobVerification` to replace the HTTP source.
+
+To share keys between servers, cache what `AdMobKeyFetcher` returns. It downloads and reads Google's file, with no cache
+of its own, and `AddAdMobVerification` registers it. For example, with `HybridCache` (from
+`Microsoft.Extensions.Caching.Hybrid`):
+
+```csharp
+public sealed class SharedKeys(AdMobKeyFetcher fetcher, HybridCache cache) : IAdMobKeySource
+{
+    private static readonly HybridCacheEntryOptions Entry = new() { Expiration = TimeSpan.FromHours(6) };
+
+    public async Task<IReadOnlyDictionary<long, byte[]>?> GetKeysAsync(bool refresh, CancellationToken cancellationToken = default)
+    {
+        if (refresh)
+        {
+            await cache.RemoveAsync("admob-keys", cancellationToken);
+        }
+
+        return await cache.GetOrCreateAsync("admob-keys", fetcher.FetchAsync, Entry, cancellationToken: cancellationToken);
+    }
+}
+
+builder.Services.AddHybridCache();
+builder.Services.AddSingleton<IAdMobKeySource, SharedKeys>();
+builder.Services.AddAdMobVerification();
+```
+
+Keep the expiry under Google's 24-hour limit. A refresh is asked for when a callback names an unknown key id, so limit
+how often your source acts on it, as `HttpAdMobKeySource` does with `MinRefreshInterval`.
+
+In tests, return fixed keys:
 
 ```csharp
 public sealed class TestKeys(long keyId, byte[] publicKey) : IAdMobKeySource
