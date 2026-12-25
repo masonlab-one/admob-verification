@@ -13,10 +13,17 @@ internal sealed class StubHandler : HttpMessageHandler
 
     public Uri? LastUri { get; private set; }
 
+    public Exception? Throw { get; set; }
+
     protected override Task<HttpResponseMessage> SendAsync(HttpRequestMessage request, CancellationToken cancellationToken)
     {
         Requests++;
         LastUri = request.RequestUri;
+        if (Throw is not null)
+        {
+            throw Throw;
+        }
+
         return Task.FromResult(new HttpResponseMessage(Status) { Content = new StringContent(Body) });
     }
 }

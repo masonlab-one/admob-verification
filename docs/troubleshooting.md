@@ -17,7 +17,8 @@ test callback.
 ## `KeysUnavailable`
 
 The server couldn't reach `gstatic.com`. Check outbound access from the server, or set a proxy on the named
-`HttpClient` (see [Google's keys](flows/keys.md)).
+`HttpClient` (see [Google's keys](flows/keys.md)). A resilience handler on that client that refuses or times out a
+request gives the same verdict, so check its timeout and circuit-breaker settings too.
 
 ## The same reward arrives twice
 

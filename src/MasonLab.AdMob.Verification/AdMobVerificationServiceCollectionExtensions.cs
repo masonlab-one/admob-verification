@@ -11,7 +11,7 @@ public static class AdMobVerificationServiceCollectionExtensions
     public const string HttpClientName = "MasonLab.AdMob.Verification";
 
     /// <summary>
-    /// Registers <see cref="AdMobVerifier"/> and an <see cref="HttpAdMobKeySource"/> (a singleton, so keys are shared),
+    /// Registers <see cref="AdMobVerifier"/>, an <see cref="AdMobKeyFetcher"/> and an <see cref="HttpAdMobKeySource"/> (a singleton, so keys are shared),
     /// with options checked at startup. Register your own <see cref="IAdMobKeySource"/> first to replace it. The clock
     /// is <see cref="TimeProvider.System"/> unless a <see cref="TimeProvider"/> is registered.
     /// </summary>
@@ -28,8 +28,11 @@ public static class AdMobVerificationServiceCollectionExtensions
         services.TryAddEnumerable(ServiceDescriptor.Singleton<IValidateOptions<AdMobVerificationOptions>, AdMobVerificationOptionsValidator>());
         services.TryAddSingleton(TimeProvider.System);
         services.AddHttpClient(HttpClientName, client => client.Timeout = TimeSpan.FromSeconds(10));
+        services.TryAddSingleton(provider => new AdMobKeyFetcher(
+            provider.GetRequiredService<IHttpClientFactory>(),
+            provider.GetRequiredService<IOptions<AdMobVerificationOptions>>()));
         services.TryAddSingleton<IAdMobKeySource>(provider => new HttpAdMobKeySource(
-            provider.GetRequiredService<IHttpClientFactory>().CreateClient(HttpClientName),
+            provider.GetRequiredService<AdMobKeyFetcher>(),
             provider.GetRequiredService<IOptions<AdMobVerificationOptions>>(),
             provider.GetRequiredService<TimeProvider>()));
         services.TryAddSingleton<AdMobVerifier>();
