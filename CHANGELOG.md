@@ -7,6 +7,8 @@ in `PublicAPI.*.txt`) needs a new major version.
 
 ## [Unreleased]
 
+## [0.2.0] - 2026-12-25
+
 ### Added
 
 - `AdMobKeyFetcher` downloads and reads Google's keys with no cache of its own, so your own `IAdMobKeySource` can keep
